@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Store</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="header">
+    <a href="index.html" class="logo">My Store</a>
+    <input type="search" id="search" class="search" placeholder="Search products..." aria-label="Search products">
+    <button id="wishlist-button" class="cart-button" aria-pressed="false">
+      ♡ Wishlist <span id="wishlist-count" class="cart-count">0</span>
+    </button>
+    <button id="cart-button" class="cart-button">
+      🛒 Cart <span id="cart-count" class="cart-count">0</span>
+    </button>
+  </header>
+
+  <section class="hero">
+    <h1>Everyday things, well chosen</h1>
+    <p>Discover gadgets, fashion and home essentials.</p>
+    <a href="#shop" class="btn">Shop now</a>
+  </section>
+
+  <main id="shop" class="container">
+    <div class="toolbar">
+      <div id="categories" class="categories"></div>
+      <select id="sort" class="sort" aria-label="Sort products">
+        <option value="featured">Featured</option>
+        <option value="low">Price: Low to High</option>
+        <option value="high">Price: High to Low</option>
+        <option value="rating">Top Rated</option>
+      </select>
+    </div>
+
+    <div id="product-grid" class="product-grid"></div>
+    <p id="no-results" class="no-results" hidden>No products found.</p>
+  </main>
+
+  <div id="overlay" class="overlay" hidden></div>
+
+  <aside id="cart" class="cart" aria-label="Shopping cart">
+    <div class="cart-header">
+      <h2>Your Cart</h2>
+      <button id="close-cart" class="close-cart" aria-label="Close cart">✕</button>
+    </div>
+    <div id="cart-items" class="cart-items"></div>
+    <div class="cart-footer">
+      <p class="cart-total">Total: <strong id="cart-total">$0.00</strong></p>
+      <button id="checkout" class="btn btn-full">Checkout</button>
+    </div>
+  </aside>
+
+  <footer class="footer">
+    <p>Demo project. No real orders or payments.</p>
+  </footer>
+
+    <dialog id="checkout-dialog" class="modal">
+    <button type="button" class="modal-close" aria-label="Close">✕</button>
+
+    <form id="checkout-form" novalidate>
+      <h2>Checkout</h2>
+      <p>Order total: <strong id="checkout-total"></strong></p>
+
+      <label>Full name <input name="name" autocomplete="name"><small class="error"></small></label>
+      <label>Email <input name="email" type="email" autocomplete="email"><small class="error"></small></label>
+      <label>Phone <input name="phone" type="tel" autocomplete="tel"><small class="error"></small></label>
+      <label>Address <textarea name="address" rows="2"></textarea><small class="error"></small></label>
+      <label>City <input name="city"><small class="error"></small></label>
+      <label>PIN / Postal code <input name="pin"><small class="error"></small></label>
+      <label>Payment method
+        <select name="payment">
+          <option>Cash on delivery</option>
+          <option>UPI (demo)</option>
+        </select>
+      </label>
+
+      <button type="submit" class="btn btn-full">Place order</button>
+    </form>
+
+    <div id="order-success" class="success" hidden>
+      <h2>✅ Order placed!</h2>
+      <p id="order-message"></p>
+    </div>
+  </dialog>
+
+  <dialog id="product-dialog" class="modal">
+    <button type="button" class="modal-close" aria-label="Close">✕</button>
+    <div id="product-details" class="details"></div>
+  </dialog>
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/checkout.js"></script>
+  <script src="js/extras.js"></script>
+</body>
+</html>
